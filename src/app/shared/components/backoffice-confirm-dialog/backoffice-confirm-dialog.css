@@ -1,0 +1,18 @@
+@reference '../../../../styles.css';
+
+.confirm-message {
+  @apply
+    m-0
+    mb-6
+    text-sm
+    leading-relaxed;
+  color: var(--text-primary);
+}
+
+.confirm-actions {
+  @apply
+    flex
+    items-center
+    justify-end
+    gap-3;
+}

@@ -1,0 +1,66 @@
+@reference '../../../../styles.css';
+
+:host {
+  @apply
+    inline-flex;
+}
+
+.switcher-track {
+  @apply
+    relative
+    grid
+    h-9
+    items-center
+    rounded-full
+    border
+    p-[3px]
+    select-none;
+  background-color: var(--surface-input);
+  border-color: var(--surface-input-border);
+  box-shadow: var(--shadow-input);
+  transition: border-color 280ms ease;
+}
+
+.switcher-track:hover {
+  border-color: var(--surface-input-hover-border);
+}
+
+.switcher-thumb {
+  @apply
+    pointer-events-none
+    absolute
+    top-[3px]
+    bottom-[3px]
+    left-[3px]
+    rounded-full
+    bg-brand-navy;
+  box-shadow: var(--shadow-button);
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease;
+}
+
+.switcher-option {
+  @apply
+    relative
+    z-10
+    flex
+    h-full
+    items-center
+    justify-center;
+  color: var(--text-muted);
+  transition: color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.switcher-option-active {
+  @apply
+    text-white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switcher-track,
+  .switcher-thumb,
+  .switcher-option {
+    transition: none;
+  }
+}

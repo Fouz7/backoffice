@@ -1,0 +1,30 @@
+<button
+  type="button"
+  class="switcher-track language-switcher"
+  role="switch"
+  [attr.aria-checked]="isEnglish()"
+  [attr.aria-label]="ariaLabel()"
+  [pTooltip]="ariaLabel()"
+  tooltipPosition="bottom"
+  (click)="toggle()"
+>
+  <span
+    class="switcher-thumb language-switcher-thumb"
+    [class.language-switcher-thumb-en]="isEnglish()"
+    aria-hidden="true"
+  ></span>
+
+  <span
+    class="switcher-option language-switcher-option"
+    [class.switcher-option-active]="isIndonesian()"
+  >
+    ID
+  </span>
+
+  <span
+    class="switcher-option language-switcher-option"
+    [class.switcher-option-active]="isEnglish()"
+  >
+    EN
+  </span>
+</button>

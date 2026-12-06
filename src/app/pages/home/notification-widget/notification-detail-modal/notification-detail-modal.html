@@ -1,0 +1,91 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [closable]="false"
+  [draggable]="false"
+  [resizable]="false"
+  [dismissableMask]="true"
+  [header]="copy().detailTitle"
+  styleClass="backoffice-confirm-modal"
+>
+  @if (notification(); as detail) {
+    <div class="notif-detail-body">
+      <div
+        class="notif-detail-banner"
+        [class.notif-banner-add]="detail.type === 'add'"
+        [class.notif-banner-edit]="detail.type === 'edit'"
+        [class.notif-banner-delete]="detail.type === 'delete'"
+      >
+        <span
+          class="notif-type-icon"
+          [class.notif-icon-add]="detail.type === 'add'"
+          [class.notif-icon-edit]="detail.type === 'edit'"
+          [class.notif-icon-delete]="detail.type === 'delete'"
+        >
+          <i [class]="notificationIcon(detail.type)" aria-hidden="true"></i>
+        </span>
+        <div>
+          <p class="notif-action-tag">{{ copy().actionLabels[detail.type] }}</p>
+          <p class="notif-story">{{ notificationStory(detail) }}</p>
+        </div>
+      </div>
+
+      <div class="notif-detail-grid">
+        <div class="notif-detail-row">
+          <span class="notif-detail-label">{{ copy().detailActor }}</span>
+          <span class="notif-detail-value">{{ detail.actorName || 'Administrator' }}</span>
+        </div>
+
+        <div class="notif-detail-row">
+          <span class="notif-detail-label">{{ copy().detailEmployee }}</span>
+          <span class="notif-detail-value">{{ detail.employeeName }} ({{ detail.username }})</span>
+        </div>
+
+        @if (detail.group) {
+          <div class="notif-detail-row">
+            <span class="notif-detail-label">{{ copy().detailGroup }}</span>
+            <span class="notif-detail-value">{{ detail.group }}</span>
+          </div>
+        }
+
+        @if (detail.status) {
+          <div class="notif-detail-row">
+            <span class="notif-detail-label">{{ copy().detailStatus }}</span>
+            <span class="notif-detail-value">{{ statusText(detail.status) }}</span>
+          </div>
+        }
+
+        <div class="notif-detail-row">
+          <span class="notif-detail-label">{{ copy().detailTime }}</span>
+          <span class="notif-detail-value">{{ formatTimestamp(detail.timestamp) }}</span>
+        </div>
+      </div>
+
+      @if (detail.changes?.length) {
+        <div class="notif-changes-box">
+          <span class="notif-changes-title">{{ copy().detailChanges }}</span>
+          <div class="notif-changes-list">
+            @for (change of detail.changes; track change.field) {
+              <div class="notif-change-item">
+                <span class="notif-detail-label">{{ copy().changeFields[change.field] }}</span>
+                <div class="notif-change-values">
+                  <span class="notif-change-before">
+                    {{ formatChangeValue(change.field, change.before) }}
+                  </span>
+                  <i class="pi pi-arrow-right notif-change-arrow" aria-hidden="true"></i>
+                  <span class="notif-change-after">
+                    {{ formatChangeValue(change.field, change.after) }}
+                  </span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <div class="notif-detail-footer">
+        <backoffice-button [label]="copy().ok" (clicked)="close()" />
+      </div>
+    </div>
+  }
+</p-dialog>

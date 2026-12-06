@@ -1,0 +1,162 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.table-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--surface-panel);
+  border: 1px solid var(--surface-panel-border);
+  box-shadow: var(--shadow-panel);
+}
+
+:host ::ng-deep .table-card .p-datatable-table-container {
+  scrollbar-width: none;
+}
+
+:host ::ng-deep .table-card .p-datatable-table-container::-webkit-scrollbar {
+  display: none;
+}
+
+.table-scroll-clip-header,
+.table-scroll-clip-body {
+  pointer-events: none;
+  position: absolute;
+  right: 0.25rem;
+  z-index: 10;
+  width: 0.25rem;
+  overflow: hidden;
+}
+
+.table-scroll-clip-header {
+  top: 0;
+}
+
+.table-scroll-clip-body {
+  bottom: 0;
+}
+
+.table-scroll-thumb {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  border-radius: 9999px;
+}
+
+.table-scroll-thumb-header {
+  background-color: var(--color-brand-gold);
+}
+
+.table-scroll-thumb-body {
+  background-color: light-dark(
+    color-mix(in srgb, var(--color-brand-navy) 30%, transparent),
+    color-mix(in srgb, var(--color-brand-sky-dark) 52%, transparent)
+  );
+}
+
+.backoffice-prime-table {
+  --p-datatable-header-cell-background: var(--color-brand-navy);
+  --p-datatable-header-cell-color: var(--color-white);
+  --p-datatable-header-cell-border-color: transparent;
+  --p-datatable-row-background: transparent;
+  --p-datatable-row-color: var(--text-primary);
+  --p-datatable-body-cell-border-color: var(--surface-panel-border);
+}
+
+.table-th {
+  height: 3rem;
+  background-color: var(--color-brand-navy);
+  padding: 0 0.75rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  color: var(--color-white);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.table-header-center {
+  justify-content: center;
+}
+
+.table-header-right {
+  justify-content: flex-end;
+}
+
+.table-header-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.table-header-btn {
+  display: flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  border: 0;
+  background: transparent;
+  font-size: 0.75rem;
+  color: var(--color-white);
+  opacity: 0.75;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.table-header-btn:hover {
+  opacity: 1;
+  background-color: color-mix(in srgb, var(--color-white) 16%, transparent);
+}
+
+.table-header-btn-active {
+  background-color: var(--color-brand-gold);
+  color: var(--color-brand-navy);
+  opacity: 1;
+}
+
+.table-tr {
+  transition: background-color 150ms ease;
+}
+
+.table-tr:hover {
+  background-color: var(--surface-table-row-hover);
+}
+
+.table-td {
+  padding: 0.625rem 0.75rem;
+  font-size: 0.8125rem;
+  vertical-align: middle;
+  color: var(--text-primary);
+}
+
+.table-align-center {
+  text-align: center;
+}
+
+.table-align-right {
+  text-align: right;
+}
+
+.table-empty-cell {
+  padding-block: 3.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.table-empty-icon {
+  margin-right: 0.5rem;
+  font-size: 1rem;
+}

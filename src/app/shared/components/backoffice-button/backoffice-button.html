@@ -1,0 +1,22 @@
+<button
+  pButton
+  [type]="type()"
+  [severity]="severity()"
+  [variant]="variant()"
+  [size]="size()"
+  [fluid]="fluid()"
+  [rounded]="rounded()"
+  [raised]="raised()"
+  [disabled]="isDisabled()"
+  [class]="buttonClass()"
+  (click)="onClick($event)"
+>
+  @if (loading()) {
+    <i pButtonIcon class="pi pi-spinner pi-spin"></i>
+  } @else if (icon()) {
+    <i pButtonIcon [class]="icon()"></i>
+  }
+  @if (label()) {
+    <span pButtonLabel>{{ label() }}</span>
+  }
+</button>

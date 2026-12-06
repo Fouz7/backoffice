@@ -1,3 +1,358 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+@import 'tailwindcss-primeui';
+@import 'primeicons/primeicons.css';
+
+@theme {
+  --color-brand-gold: #feb600;
+  --color-brand-sky: #d1e8f8;
+  --color-brand-sky-active: #b8dcf5;
+  --color-brand-sky-dark: #587c99;
+  --color-brand-sky-dark-active: #496a85;
+  --color-brand-navy: #0c3b67;
+  --color-surface-light-page: #f4f8fc;
+  --color-surface-light-panel: #f3f9ff;
+  --color-surface-light-input: #f8fbff;
+  --color-surface-dark-page: #040508;
+  --color-surface-dark-panel: #21262e;
+  --color-surface-dark-input: #191d24;
+  --color-surface-dark-float: #1e222a;
+  --color-shadow-dark: #060a10;
+  --color-action-edit: #e5a000;
+  --color-action-edit-hover: #c98b00;
+  --color-action-delete: #dc2626;
+  --color-action-delete-hover: #b91c1c;
+  --color-action-delete-dark: #ef4444;
+  --color-status-active: #059669;
+  --color-status-inactive: #64748b;
+}
+
+:root {
+  color-scheme: light dark;
+  --surface-page: light-dark(var(--color-surface-light-page), var(--color-surface-dark-page));
+  --surface-sky: light-dark(var(--color-brand-sky), var(--color-brand-sky-dark));
+  --surface-panel: linear-gradient(
+    155deg,
+    light-dark(var(--color-white), var(--color-surface-dark-panel)) 0%,
+    light-dark(var(--color-surface-light-panel), var(--color-surface-dark-panel)) 100%
+  );
+  --surface-panel-border: light-dark(
+    color-mix(in srgb, var(--color-brand-navy) 8%, transparent),
+    color-mix(in srgb, var(--color-brand-sky) 14%, transparent)
+  );
+  --surface-input: light-dark(var(--color-surface-light-input), var(--color-surface-dark-input));
+  --surface-input-border: light-dark(
+    color-mix(in srgb, var(--color-brand-navy) 16%, transparent),
+    color-mix(in srgb, var(--color-brand-sky) 20%, transparent)
+  );
+  --surface-input-hover-border: light-dark(
+    color-mix(in srgb, var(--color-brand-navy) 48%, transparent),
+    color-mix(in srgb, var(--color-brand-sky-dark) 72%, transparent)
+  );
+  --surface-input-focus-border: light-dark(var(--color-brand-navy), var(--color-brand-sky-dark));
+  --surface-floatlabel-bg: light-dark(
+    var(--color-surface-light-input),
+    var(--color-surface-dark-float)
+  );
+  --surface-diamond-frame: light-dark(var(--color-white), var(--color-surface-dark-panel));
+  --surface-success: light-dark(
+    var(--color-emerald-50),
+    color-mix(in srgb, var(--color-emerald-500) 10%, transparent)
+  );
+  --surface-success-border: light-dark(
+    var(--color-emerald-200),
+    color-mix(in srgb, var(--color-emerald-400) 28%, transparent)
+  );
+  --surface-success-icon: light-dark(var(--color-emerald-600), var(--color-emerald-400));
+  --surface-detail-tint: light-dark(
+    var(--color-brand-sky),
+    color-mix(in srgb, var(--color-brand-sky-dark) 24%, transparent)
+  );
+  --surface-table-row-hover: light-dark(
+    color-mix(in srgb, var(--color-brand-sky) 32%, transparent),
+    color-mix(in srgb, var(--color-brand-sky-dark) 16%, transparent)
+  );
+  --surface-sidebar-card: light-dark(var(--color-brand-sky), var(--color-surface-dark-panel));
+  --text-detail-navy: light-dark(var(--color-brand-navy), var(--color-brand-sky));
+  --text-on-sky: light-dark(var(--color-brand-navy), var(--color-white));
+  --action-edit-bg: var(--color-action-edit);
+  --action-edit-hover-bg: var(--color-brand-navy);
+  --action-edit-hover-color: var(--color-brand-gold);
+  --action-delete-bg: light-dark(var(--color-action-delete), var(--color-action-delete-dark));
+  --action-delete-hover-bg: light-dark(var(--color-white), var(--color-surface-dark-panel));
+  --action-delete-hover-color: var(--action-delete-bg);
+  --status-active-bg: light-dark(var(--color-status-active), var(--color-emerald-600));
+  --status-inactive-bg: light-dark(var(--color-status-inactive), var(--color-slate-600));
+  --button-brand-border: light-dark(
+    var(--color-brand-navy),
+    color-mix(in srgb, var(--color-brand-sky-dark) 45%, transparent)
+  );
+  --button-brand-hover-bg: var(--color-brand-gold);
+  --button-brand-active-bg: var(--color-action-edit);
+  --button-brand-hover-color: var(--color-brand-navy);
+  --text-primary: light-dark(var(--color-slate-900), var(--color-slate-100));
+  --text-muted: light-dark(var(--color-slate-600), var(--color-slate-400));
+  --text-brand: light-dark(var(--color-brand-navy), var(--color-brand-sky-dark));
+  --text-input: light-dark(var(--color-slate-900), var(--color-slate-50));
+  --text-placeholder: light-dark(var(--color-slate-500), var(--color-slate-400));
+  --text-error: light-dark(var(--color-red-600), var(--color-red-400));
+  --shadow-panel:
+    0 6px 14px -3px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 10%, transparent),
+        color-mix(in srgb, var(--color-shadow-dark) 30%, transparent)
+      ),
+    0 2px 5px -1px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 5%, transparent),
+        color-mix(in srgb, var(--color-black) 20%, transparent)
+      ),
+    inset 0 1px 0
+      light-dark(
+        color-mix(in srgb, var(--color-white) 85%, transparent),
+        color-mix(in srgb, var(--color-brand-sky) 7%, transparent)
+      ),
+    inset 0 -2px 4px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 4%, transparent),
+        color-mix(in srgb, var(--color-black) 20%, transparent)
+      );
+  --shadow-sidebar:
+    3px 0 14px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 14%, transparent),
+        color-mix(in srgb, var(--color-shadow-dark) 36%, transparent)
+      );
+  --shadow-surface:
+    0 4px 10px -2px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 9%, transparent),
+        color-mix(in srgb, var(--color-black) 26%, transparent)
+      ),
+    inset 0 1px 0
+      light-dark(
+        color-mix(in srgb, var(--color-white) 80%, transparent),
+        color-mix(in srgb, var(--color-brand-sky) 6%, transparent)
+      ),
+    inset 0 -1px 3px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 4%, transparent),
+        color-mix(in srgb, var(--color-black) 20%, transparent)
+      );
+  --shadow-input:
+    inset 0 2px 4px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 6%, transparent),
+        color-mix(in srgb, var(--color-black) 32%, transparent)
+      ),
+    inset 0 -1px 2px
+      light-dark(
+        color-mix(in srgb, var(--color-white) 80%, transparent),
+        color-mix(in srgb, var(--color-brand-sky) 5%, transparent)
+      ),
+    0 1px 2px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 4%, transparent),
+        color-mix(in srgb, var(--color-black) 18%, transparent)
+      );
+  --shadow-button:
+    0 3px 8px -1px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 16%, transparent),
+        color-mix(in srgb, var(--color-black) 28%, transparent)
+      ),
+    inset 0 1px 2px
+      light-dark(
+        color-mix(in srgb, var(--color-white) 22%, transparent),
+        color-mix(in srgb, var(--color-brand-sky) 12%, transparent)
+      ),
+    inset 0 -2px 3px
+      light-dark(
+        color-mix(in srgb, var(--color-black) 16%, transparent),
+        color-mix(in srgb, var(--color-black) 24%, transparent)
+      );
+  --shadow-button-hover:
+    0 5px 12px -2px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 15%, transparent),
+        color-mix(in srgb, var(--color-black) 28%, transparent)
+      ),
+    inset 0 1px 2px
+      light-dark(
+        color-mix(in srgb, var(--color-white) 44%, transparent),
+        color-mix(in srgb, var(--color-white) 16%, transparent)
+      ),
+    inset 0 -2px 3px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 10%, transparent),
+        color-mix(in srgb, var(--color-black) 20%, transparent)
+      );
+  --shadow-diamond:
+    -5px 12px 26px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 18%, transparent),
+        color-mix(in srgb, var(--color-shadow-dark) 36%, transparent)
+      ),
+    inset 3px 3px 8px
+      light-dark(
+        color-mix(in srgb, var(--color-white) 85%, transparent),
+        color-mix(in srgb, var(--color-brand-sky) 7%, transparent)
+      ),
+    inset -4px -4px 10px
+      light-dark(
+        color-mix(in srgb, var(--color-brand-navy) 8%, transparent),
+        color-mix(in srgb, var(--color-black) 36%, transparent)
+      );
+}
+
+:root.app-light {
+  color-scheme: light;
+}
+
+:root.app-dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply
+      font-sans
+      antialiased;
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+  }
+
+  @supports (-moz-appearance: none) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: light-dark(
+          color-mix(in srgb, var(--color-brand-navy) 28%, transparent),
+          color-mix(in srgb, var(--color-brand-sky-dark) 50%, transparent)
+        )
+        transparent;
+    }
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    background-color: light-dark(
+      color-mix(in srgb, var(--color-brand-navy) 28%, transparent),
+      color-mix(in srgb, var(--color-brand-sky-dark) 50%, transparent)
+    );
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: light-dark(
+      color-mix(in srgb, var(--color-brand-navy) 46%, transparent),
+      color-mix(in srgb, var(--color-brand-sky) 60%, transparent)
+    );
+  }
+
+  *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+.backoffice-mobile-drawer {
+  width: min(82vw, 18.5rem) !important;
+  border: 0 !important;
+  --p-drawer-content-padding: 0;
+  --p-drawer-header-padding: 0;
+  --p-drawer-background: var(--color-brand-navy);
+}
+
+@media (max-height: 459px) and (orientation: landscape) {
+  .backoffice-mobile-drawer {
+    width: min(88vw, 35rem) !important;
+  }
+}
+
+.backoffice-filter-drawer {
+  width: min(86vw, 21rem) !important;
+  --p-drawer-background: var(--surface-panel-bg, var(--color-surface-light-panel));
+}
+
+:root.app-dark .backoffice-filter-drawer {
+  --p-drawer-background: var(--color-surface-dark-panel);
+}
+
+.backoffice-confirm-modal {
+  min-width: min(90vw, 26rem);
+  border-radius: 1.5rem !important;
+  overflow: hidden;
+  background: var(--surface-panel) !important;
+  border: 1px solid var(--surface-panel-border) !important;
+  box-shadow: var(--shadow-panel) !important;
+}
+
+.backoffice-confirm-modal .p-dialog-header {
+  background-color: var(--color-brand-navy);
+  color: var(--color-white);
+  padding: 1rem 1.5rem;
+}
+
+.backoffice-confirm-modal .p-dialog-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.backoffice-confirm-modal .p-dialog-content {
+  padding: 1.5rem;
+  background: transparent;
+}
+
+.backoffice-toast {
+  width: min(92vw, 24rem) !important;
+}
+
+.backoffice-toast .p-toast-message {
+  border-radius: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-white) 22%, transparent);
+  box-shadow: var(--shadow-button);
+}
+
+.backoffice-toast .p-toast-message-success {
+  background: var(--status-active-bg);
+  color: var(--color-white);
+}
+
+.backoffice-toast .p-toast-message-warn {
+  background: var(--color-brand-gold);
+  color: var(--color-brand-navy);
+}
+
+.backoffice-toast .p-toast-message-error {
+  background: var(--action-delete-bg);
+  color: var(--color-white);
+}
+
+.backoffice-toast .p-toast-message-success .p-toast-message-icon,
+.backoffice-toast .p-toast-message-success .p-toast-close-button,
+.backoffice-toast .p-toast-message-success .p-toast-detail,
+.backoffice-toast .p-toast-message-error .p-toast-message-icon,
+.backoffice-toast .p-toast-message-error .p-toast-close-button,
+.backoffice-toast .p-toast-message-error .p-toast-detail {
+  color: var(--color-white);
+}
+
+.backoffice-toast .p-toast-message-warn .p-toast-message-icon,
+.backoffice-toast .p-toast-message-warn .p-toast-close-button,
+.backoffice-toast .p-toast-message-warn .p-toast-detail {
+  color: var(--color-brand-navy);
+}

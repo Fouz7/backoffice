@@ -1,0 +1,161 @@
+@reference '../../../styles.css';
+
+.layout-shell {
+  @apply
+    flex
+    h-dvh
+    w-full
+    overflow-hidden;
+  background-color: var(--surface-sky);
+}
+
+.layout-body {
+  @apply
+    flex
+    h-full
+    min-w-0
+    flex-1
+    flex-col
+    overflow-hidden;
+}
+
+.layout-topbar {
+  @apply
+    flex
+    h-16
+    shrink-0
+    items-center
+    justify-between
+    px-4;
+}
+
+.layout-topbar-left {
+  @apply
+    flex
+    min-w-0
+    items-center
+    gap-3;
+}
+
+.layout-circle-toggle {
+  @apply
+    h-10
+    w-10
+    shrink-0
+    cursor-pointer
+    items-center
+    justify-center
+    rounded-full
+    border-0
+    bg-brand-navy
+    text-sm
+    text-white;
+  box-shadow: var(--shadow-button);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.layout-circle-toggle:hover {
+  background-color: var(--button-brand-hover-bg);
+  color: var(--button-brand-hover-color);
+  box-shadow: var(--shadow-button-hover);
+}
+
+.layout-toggle-arrow {
+  display: inline-block;
+  transition: transform 300ms ease;
+}
+
+.layout-toggle-arrow-collapsed {
+  transform: rotate(90deg);
+}
+
+.layout-icon-btn {
+  @apply
+    flex
+    h-10
+    w-10
+    shrink-0
+    cursor-pointer
+    items-center
+    justify-center
+    rounded-xl
+    border-0
+    bg-transparent
+    text-xl;
+  color: var(--text-on-sky);
+}
+
+.layout-icon-btn:hover {
+  background-color: color-mix(in srgb, var(--text-on-sky) 12%, transparent);
+}
+
+.layout-desktop-toggle {
+  display: none;
+}
+
+.layout-mobile-toggle {
+  position: relative;
+  display: flex;
+}
+
+.layout-mobile-badge {
+  position: absolute;
+  top: 0.125rem;
+  right: 0.125rem;
+  display: inline-flex;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--action-delete-bg);
+  padding: 0 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 800;
+  color: var(--color-white);
+}
+
+.layout-page-title {
+  @apply
+    m-0
+    truncate
+    text-2xl
+    font-bold
+    tracking-tight;
+  color: var(--text-on-sky);
+}
+
+.layout-content {
+  @apply
+    flex
+    min-h-0
+    flex-1
+    flex-col
+    overflow-hidden
+    px-4
+    pb-5;
+}
+
+@media (min-width: 680px) and (min-height: 460px) and (orientation: landscape) {
+  .layout-topbar {
+    padding-inline: 1.5rem;
+  }
+
+  .layout-desktop-toggle {
+    display: flex;
+  }
+
+  .layout-mobile-toggle {
+    display: none;
+  }
+
+  .layout-page-title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  .layout-content {
+    padding-inline: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}

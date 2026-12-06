@@ -1,0 +1,154 @@
+@if (employee(); as emp) {
+  <section class="detail-page">
+    <div class="detail-desktop-header">
+      <div class="detail-name-tab">
+        <span class="detail-tab-fullname">{{ emp.firstName }} {{ emp.lastName }}</span>
+        <span class="detail-tab-username">{{ emp.username }}</span>
+      </div>
+
+      <div class="detail-header-actions">
+        <button
+          type="button"
+          class="detail-action-btn detail-edit-btn"
+          [attr.aria-label]="copy().edit"
+          [pTooltip]="copy().edit"
+          tooltipPosition="top"
+          (click)="goToEdit()"
+        >
+          <i class="pi pi-pencil" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          class="detail-action-btn detail-delete-btn"
+          [attr.aria-label]="copy().delete"
+          [pTooltip]="copy().delete"
+          tooltipPosition="top"
+          (click)="requestDelete()"
+        >
+          <i class="pi pi-trash" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-mobile-header">
+      <div class="detail-mobile-top">
+        <div class="detail-mobile-identity">
+          <h2 class="detail-mobile-fullname">{{ emp.firstName }} {{ emp.lastName }}</h2>
+          <p class="detail-mobile-username">{{ emp.username }}</p>
+        </div>
+
+        <button
+          type="button"
+          class="detail-mobile-menu-btn"
+          [attr.aria-label]="copy().moreActions"
+          (click)="openMobileMenu($event)"
+        >
+          <i class="pi pi-ellipsis-v" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="detail-mobile-badges">
+        <span class="detail-group-badge-light">{{ emp.group }}</span>
+        <span
+          class="detail-status-badge"
+          [class.detail-status-active]="emp.status === 'active'"
+          [class.detail-status-inactive]="emp.status !== 'active'"
+        >
+          {{ statusLabel(emp.status) }}
+        </span>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="detail-info-row">
+        <div class="detail-info-fields">
+          <div class="detail-field">
+            <span class="detail-label">{{ copy().detail.email }}</span>
+            <a [href]="'mailto:' + emp.email" class="detail-email-link">{{ emp.email }}</a>
+          </div>
+
+          <div class="detail-field">
+            <span class="detail-label">{{ copy().detail.birthDate }}</span>
+            <span class="detail-value">{{ formattedBirthDate() }}</span>
+          </div>
+        </div>
+
+        <div class="detail-desktop-badges">
+          <span class="detail-group-badge">{{ emp.group }}</span>
+          <span
+            class="detail-status-badge"
+            [class.detail-status-active]="emp.status === 'active'"
+            [class.detail-status-inactive]="emp.status !== 'active'"
+          >
+            {{ statusLabel(emp.status) }}
+          </span>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <span class="detail-label">{{ copy().detail.description }}</span>
+        <div class="detail-description-box">
+          {{ emp.description }}
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <span class="detail-label">{{ copy().detail.salary }}</span>
+        <div class="detail-salary-box">
+          {{ emp.basicSalary | rupiah }}
+        </div>
+      </div>
+
+      <div class="detail-meta-row">
+        @if (hasModified()) {
+          <div class="detail-meta-group">
+            <span class="detail-label">{{ copy().detail.modified }}</span>
+            <div class="detail-modified-pill">
+              <span>{{ copy().detail.by }}: {{ emp.modifiedBy }}</span>
+              <span>{{ copy().detail.at }}: {{ formattedModifiedAt() }}</span>
+            </div>
+          </div>
+        }
+
+        <div class="detail-meta-group">
+          <span class="detail-label">{{ copy().detail.created }}</span>
+          <div class="detail-created-pill">
+            <span>{{ copy().detail.by }}: {{ emp.createdBy }}</span>
+            <span>{{ copy().detail.at }}: {{ formattedCreatedAt() }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-footer">
+      <backoffice-button [label]="copy().ok" (clicked)="goBack()" />
+    </div>
+  </section>
+
+  <p-popover #mobileMenuPopover appendTo="body">
+    <div class="detail-popover-menu">
+      <button type="button" class="detail-popover-item" (click)="goToEdit()">
+        <i class="pi pi-pencil detail-popover-icon-edit" aria-hidden="true"></i>
+        <span>{{ copy().edit }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="detail-popover-item detail-popover-item-danger"
+        (click)="requestDelete()"
+      >
+        <i class="pi pi-trash" aria-hidden="true"></i>
+        <span>{{ copy().delete }}</span>
+      </button>
+    </div>
+  </p-popover>
+
+  <backoffice-confirm-dialog
+    [(visible)]="deleteDialogVisible"
+    [title]="copy().confirmDeleteTitle"
+    [message]="copy().confirmDeleteMessage"
+    confirmSeverity="danger"
+    (confirmed)="confirmDelete()"
+  />
+}

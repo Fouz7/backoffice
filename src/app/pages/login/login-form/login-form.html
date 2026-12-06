@@ -1,0 +1,55 @@
+<section class="login-panel">
+  <div class="login-accent-bar">
+    <span class="login-accent-navy"></span>
+    <span class="login-accent-gold"></span>
+  </div>
+
+  <div class="login-toolbar">
+    <language-switcher />
+    <theme-switcher />
+  </div>
+
+  <div class="login-panel-body">
+    <h1 class="login-title">Back Office</h1>
+
+    <form class="login-stack" [formRoot]="loginForm" (input)="clearValidation()">
+      <div class="login-stack">
+        <backoffice-input-text
+          inputId="login-username"
+          label="Username"
+          leadingIcon="pi pi-user"
+          autocomplete="username"
+          [isFloatLabel]="true"
+          [showErrors]="submitted()"
+          [formField]="loginForm.username"
+        />
+
+        <backoffice-input-password
+          inputId="login-password"
+          [label]="copy().passwordLabel"
+          leadingIcon="pi pi-lock"
+          autocomplete="current-password"
+          [isFloatLabel]="true"
+          [showErrors]="submitted()"
+          [formField]="loginForm.password"
+        />
+      </div>
+
+      @if (errorMessage()) {
+        <p-message severity="error" icon="pi pi-times-circle" class="login-error-message">
+          {{ errorMessage() }}
+        </p-message>
+      }
+
+      <div class="login-actions">
+        <backoffice-button
+          type="submit"
+          [label]="copy().loginButton"
+          icon="pi pi-sign-in"
+          [fluid]="true"
+          [loading]="loginStore.loading()"
+        />
+      </div>
+    </form>
+  </div>
+</section>

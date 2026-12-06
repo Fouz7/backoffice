@@ -1,0 +1,99 @@
+.group-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  background: var(--surface-panel);
+  border: 1px solid var(--surface-panel-border);
+  box-shadow: var(--shadow-panel);
+}
+
+.group-card-header,
+.group-bar-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.group-card-header {
+  flex-wrap: wrap;
+}
+
+.group-card-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-brand);
+}
+
+.group-expand-btn {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.625rem;
+  border: 1px solid var(--surface-input-border);
+  background-color: var(--surface-input);
+  font-size: 0.8125rem;
+  color: var(--text-brand);
+  box-shadow: var(--shadow-button);
+}
+
+.group-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.group-bar-row {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-radius: 0.75rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0.375rem 0.5rem;
+}
+
+.group-bar-row:hover {
+  background-color: var(--surface-table-row-hover);
+}
+
+.group-bar-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.group-bar-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-brand);
+}
+
+.group-bar-track {
+  height: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--surface-input);
+}
+
+.group-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--color-brand-navy);
+  transition: width 300ms ease;
+}
+
+:host-context(.app-dark) .group-bar-fill {
+  background-color: var(--color-brand-gold);
+}

@@ -1,0 +1,29 @@
+@reference '../../../../styles.css';
+
+.language-switcher {
+  @apply
+    w-[78px]
+    cursor-pointer
+    grid-cols-2;
+}
+
+.language-switcher:focus-visible {
+  outline: 2px solid var(--surface-input-focus-border);
+  outline-offset: 2px;
+}
+
+.language-switcher-thumb {
+  width: calc(50% - 3px);
+  transform: translateX(0);
+}
+
+.language-switcher-thumb-en {
+  transform: translateX(100%);
+}
+
+.language-switcher-option {
+  @apply
+    text-xs
+    font-bold
+    tracking-wider;
+}

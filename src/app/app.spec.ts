@@ -1,23 +1,24 @@
 import { TestBed } from '@angular/core/testing';
+import { PrimeNG } from 'primeng/config';
 import { App } from './app';
+import { appConfig, BackofficeMaterialPreset } from './app.config';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
+  beforeEach(() => {
+    TestBed.configureTestingModule({
       imports: [App],
-    }).compileComponents();
+      providers: appConfig.providers,
+    });
   });
 
   it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
+    const app = TestBed.createComponent(App).componentInstance;
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, backoffice');
+  it('should configure PrimeNG with Material theme', () => {
+    const primeng = TestBed.inject(PrimeNG);
+    expect(primeng.theme().preset).toBe(BackofficeMaterialPreset);
+    expect(primeng.ripple()).toBe(true);
   });
 });

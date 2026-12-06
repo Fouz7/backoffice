@@ -1,0 +1,141 @@
+@reference '../../../styles.css';
+
+.login-page {
+  @apply
+    relative
+    min-h-dvh
+    w-full
+    overflow-hidden;
+  background-color: var(--surface-sky);
+}
+
+.login-bg-desktop {
+  @apply
+    pointer-events-none
+    absolute
+    inset-0
+    hidden
+    overflow-hidden
+    select-none
+    md:landscape:block;
+  container-type: size;
+}
+
+.login-bg-stage {
+  @apply
+    absolute
+    inset-0;
+  --u: 1cqh;
+  --shift: calc(44.4cqw - var(--u) * 78.88);
+  --extra: max(0px, var(--shift));
+  --narrow-shift: min(0px, calc(var(--shift) * 0.55));
+  --diamond-side: calc(var(--u) * 96 + var(--extra) * 1.42);
+}
+
+.login-band-navy {
+  @apply
+    absolute
+    z-10
+    translate-x-1/2
+    -translate-y-1/2
+    bg-brand-navy;
+}
+
+.login-band-navy-top {
+  @apply
+    rotate-45;
+  top: calc(var(--u) * 10);
+  right: calc(var(--u) * 72.5 + var(--shift));
+  height: calc(var(--u) * 24);
+  width: calc(var(--u) * 130);
+}
+
+.login-band-navy-bottom {
+  @apply
+    -rotate-45;
+  top: calc(var(--u) * 85);
+  right: calc(var(--u) * 54.8 + var(--narrow-shift));
+  height: calc(var(--u) * 28);
+  width: calc(var(--u) * 220);
+}
+
+.login-diamond-frame {
+  @apply
+    absolute
+    z-20
+    overflow-hidden;
+  left: 55.6%;
+  top: calc(var(--u) * 31 - var(--diamond-side));
+  width: var(--diamond-side);
+  height: var(--diamond-side);
+  transform-origin: 0% 100%;
+  transform: rotate(45deg);
+  background-color: var(--surface-diamond-frame);
+  border-color: var(--surface-diamond-frame);
+  border-style: solid;
+  border-radius: calc(var(--u) * 4.8);
+  border-width: calc(var(--u) * 2.5);
+  box-shadow: var(--shadow-diamond);
+}
+
+.login-diamond-content {
+  @apply
+    relative
+    h-full
+    w-full;
+  transform-origin: 0% 100%;
+  transform: rotate(-45deg);
+}
+
+.login-diamond-image {
+  @apply
+    absolute
+    max-w-none
+    object-cover
+    object-top;
+  left: calc(var(--u) * -16);
+  bottom: calc(var(--u) * -72);
+  height: calc(var(--u) * 112);
+  width: calc(var(--u) * 124 + var(--extra));
+}
+
+.login-corner-stack {
+  @apply
+    absolute
+    z-30
+    flex
+    translate-x-1/2
+    -translate-y-1/2
+    -rotate-45
+    flex-col;
+  top: calc(var(--u) * 118.96);
+  right: calc(var(--u) * -18.96 + var(--narrow-shift));
+  width: calc(var(--u) * 220);
+}
+
+.login-ribbon-gold {
+  @apply
+    w-full
+    bg-brand-gold;
+  height: calc(var(--u) * 16.5);
+}
+
+.login-corner-navy {
+  @apply
+    w-full
+    bg-brand-navy;
+  height: calc(var(--u) * 105);
+}
+
+.login-content {
+  @apply
+    relative
+    z-40
+    flex
+    min-h-dvh
+    w-full
+    items-stretch
+    justify-center
+    md:landscape:justify-start
+    md:landscape:pl-[4vw];
+}

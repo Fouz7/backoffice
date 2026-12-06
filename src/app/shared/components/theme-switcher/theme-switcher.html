@@ -1,0 +1,23 @@
+<div class="switcher-track theme-switcher" role="radiogroup" [attr.aria-label]="groupLabel()">
+  <span
+    class="switcher-thumb theme-switcher-thumb"
+    [style.transform]="thumbTransform()"
+    aria-hidden="true"
+  ></span>
+
+  @for (option of options(); track option.mode) {
+    <button
+      type="button"
+      role="radio"
+      class="switcher-option theme-switcher-option"
+      [class.switcher-option-active]="themeStore.mode() === option.mode"
+      [attr.aria-checked]="themeStore.mode() === option.mode"
+      [attr.aria-label]="option.label"
+      [pTooltip]="option.label"
+      tooltipPosition="bottom"
+      (click)="selectTheme(option.mode)"
+    >
+      <i [class]="option.icon" class="theme-switcher-icon" aria-hidden="true"></i>
+    </button>
+  }
+</div>

@@ -1,0 +1,38 @@
+<article class="status-card">
+  <header class="status-card-header">
+    <h3 class="status-card-title">{{ copy().statusChartTitle }}</h3>
+  </header>
+
+  <div class="status-chart-body">
+    <div class="donut-wrap">
+      <svg class="donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="donut-track" cx="60" cy="60" r="46" />
+        <circle
+          class="donut-active"
+          cx="60"
+          cy="60"
+          r="46"
+          [attr.stroke-dasharray]="activeArcLength() + ' ' + donutCircumference"
+        />
+      </svg>
+      <div class="donut-center">
+        <span class="donut-total">{{ totalCount() }}</span>
+        <span class="donut-caption">{{ copy().totalEmployees }}</span>
+      </div>
+    </div>
+
+    <div class="status-legend">
+      <button type="button" class="status-legend-btn" (click)="goToStatus('active')">
+        <span class="legend-dot legend-dot-active"></span>
+        <span class="legend-label">{{ copy().active }}</span>
+        <span class="legend-value">{{ activeCount() }} ({{ activePercent() }}%)</span>
+      </button>
+
+      <button type="button" class="status-legend-btn" (click)="goToStatus('inactive')">
+        <span class="legend-dot legend-dot-inactive"></span>
+        <span class="legend-label">{{ copy().inactive }}</span>
+        <span class="legend-value">{{ inactiveCount() }} ({{ inactivePercent() }}%)</span>
+      </button>
+    </div>
+  </div>
+</article>

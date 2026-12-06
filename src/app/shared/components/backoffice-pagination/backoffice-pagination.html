@@ -1,0 +1,90 @@
+<div class="pagination-bar">
+  <div class="pagination-size-group">
+    <p-select
+      [options]="sizeSelectOptions()"
+      optionLabel="label"
+      optionValue="value"
+      [ngModel]="pageSize()"
+      appendTo="body"
+      [attr.aria-label]="labels().rowsPerPage"
+      styleClass="pagination-size-select"
+      (ngModelChange)="onPageSizeChange($event)"
+    />
+  </div>
+
+  <div class="pagination-controls">
+    <div class="pagination-nav-group">
+      <button
+        type="button"
+        class="pagination-nav-btn"
+        [disabled]="isFirstPage()"
+        [attr.aria-label]="labels().firstPage"
+        [pTooltip]="labels().firstPage"
+        tooltipPosition="top"
+        (click)="goFirstPage()"
+      >
+        <i class="pi pi-angle-double-left" aria-hidden="true"></i>
+      </button>
+
+      <button
+        type="button"
+        class="pagination-nav-btn"
+        [disabled]="isFirstPage()"
+        [attr.aria-label]="labels().prevPage"
+        [pTooltip]="labels().prevPage"
+        tooltipPosition="top"
+        (click)="goPrevPage()"
+      >
+        <i class="pi pi-angle-left" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="pagination-page-group">
+      <span class="pagination-label">{{ labels().page }}</span>
+      <input
+        type="text"
+        inputmode="numeric"
+        class="pagination-page-input"
+        [value]="pageInput()"
+        [attr.aria-label]="labels().page"
+        (input)="onPageInputChange($any($event.target).value)"
+        (blur)="commitPageInput()"
+        (keydown.enter)="commitPageInput()"
+      />
+      <span class="pagination-label">{{ labels().of }} {{ totalPage() }}</span>
+    </div>
+
+    <div class="pagination-total">
+      <span class="pagination-total-dot" aria-hidden="true"></span>
+      <span class="pagination-label">
+        {{ labels().totalData }} : <strong class="pagination-total-value">{{ totalData() }}</strong>
+      </span>
+    </div>
+
+    <div class="pagination-nav-group">
+      <button
+        type="button"
+        class="pagination-nav-btn"
+        [disabled]="isLastPage()"
+        [attr.aria-label]="labels().nextPage"
+        [pTooltip]="labels().nextPage"
+        tooltipPosition="top"
+        (click)="goNextPage()"
+      >
+        <i class="pi pi-angle-right" aria-hidden="true"></i>
+      </button>
+
+      <button
+        type="button"
+        class="pagination-nav-btn"
+        [disabled]="isLastPage()"
+        [attr.aria-label]="labels().lastPage"
+        [pTooltip]="labels().lastPage"
+        tooltipPosition="top"
+        (click)="goLastPage()"
+      >
+        <i class="pi pi-angle-double-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</div>

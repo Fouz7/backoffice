@@ -1,0 +1,60 @@
+@reference '../../../../styles.css';
+
+:host {
+  @apply
+    block
+    w-full;
+}
+
+.backoffice-field {
+  @apply
+    flex
+    w-full
+    flex-col
+    gap-1.5;
+  --p-iconfield-icon-color: var(--text-muted);
+}
+
+.backoffice-field-label {
+  @apply
+    flex
+    items-center
+    gap-1
+    text-sm
+    font-semibold;
+  color: var(--text-brand);
+}
+
+.backoffice-field-required {
+  color: var(--text-error);
+}
+
+.backoffice-floatlabel {
+  --p-floatlabel-color: var(--text-placeholder);
+  --p-floatlabel-focus-color: var(--text-brand);
+  --p-floatlabel-active-color: var(--text-brand);
+  --p-floatlabel-invalid-color: var(--text-error);
+  --p-floatlabel-on-active-background: var(--surface-floatlabel-bg);
+}
+
+.backoffice-input-control {
+  @apply
+    w-full;
+  --p-inputtext-border-radius: 14px;
+  --p-inputtext-background: var(--surface-input);
+  --p-inputtext-color: var(--text-input);
+  --p-inputtext-placeholder-color: var(--text-placeholder);
+  --p-inputtext-border-color: var(--surface-input-border);
+  --p-inputtext-hover-border-color: var(--surface-input-hover-border);
+  --p-inputtext-focus-border-color: var(--surface-input-focus-border);
+  --p-inputtext-focus-ring-color: var(--surface-input-focus-border);
+  --p-inputtext-invalid-border-color: var(--text-error);
+  --p-inputtext-shadow: var(--shadow-input);
+}
+
+.backoffice-field-error {
+  @apply
+    text-xs
+    font-medium;
+  color: var(--text-error);
+}

@@ -1,0 +1,368 @@
+<section class="employee-list-page">
+  <div class="employee-desktop">
+    <div class="employee-desktop-toolbar">
+      <backoffice-button
+        icon="pi pi-plus"
+        [label]="copy().addEmployee"
+        (clicked)="goToAdd()"
+      />
+
+      <div class="employee-desktop-search">
+        <backoffice-searchbar
+          [value]="employeeStore.searchQuery()"
+          [placeholder]="copy().searchPlaceholder"
+          [searchLabel]="copy().search"
+          [clearLabel]="copy().clear"
+          (searched)="onSearch($event)"
+        />
+      </div>
+    </div>
+
+    <backoffice-table
+      [data]="tableRows()"
+      [columns]="columns()"
+      [sortField]="employeeStore.sortField()"
+      [sortDirection]="employeeStore.sortDirection()"
+      [emptyMessage]="copy().noData"
+      [filterTooltip]="copy().filter"
+      [sortTooltip]="copy().sort"
+      scrollHeight="calc(100dvh - 13.75rem)"
+      (sortChange)="onSortChange($event)"
+    >
+      <ng-template backofficeTableFilter="group" let-close="close">
+        <div class="filter-popover-box">
+          <p-select
+            [options]="groupOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [filter]="true"
+            [showClear]="true"
+            [placeholder]="copy().allGroups"
+            [ngModel]="employeeStore.groupFilter()"
+            appendTo="body"
+            styleClass="filter-popover-select"
+            (ngModelChange)="onDesktopGroupFilter($event, close)"
+          />
+        </div>
+      </ng-template>
+
+      <ng-template backofficeTableFilter="status" let-close="close">
+        <div class="filter-popover-box">
+          <p-select
+            [options]="statusOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [showClear]="true"
+            [placeholder]="copy().allStatuses"
+            [ngModel]="employeeStore.statusFilter()"
+            appendTo="body"
+            styleClass="filter-popover-select"
+            (ngModelChange)="onDesktopStatusFilter($event, close)"
+          />
+        </div>
+      </ng-template>
+
+      <ng-template backofficeTableCell="group" let-row>
+        <span class="employee-group-badge">{{ row.group }}</span>
+      </ng-template>
+
+      <ng-template backofficeTableCell="status" let-row>
+        <span
+          class="employee-status-badge"
+          [class.employee-status-active]="row.status === 'active'"
+          [class.employee-status-inactive]="row.status !== 'active'"
+        >
+          {{ statusLabel(row.status) }}
+        </span>
+      </ng-template>
+
+      <ng-template backofficeTableCell="action" let-row>
+        <div class="employee-action-group">
+          <button
+            type="button"
+            class="action-icon-btn action-view-btn"
+            [attr.aria-label]="copy().view"
+            [pTooltip]="copy().view"
+            tooltipPosition="top"
+            (click)="goToDetail(row)"
+          >
+            <i class="pi pi-eye" aria-hidden="true"></i>
+          </button>
+
+          <button
+            type="button"
+            class="action-icon-btn action-edit-btn"
+            [attr.aria-label]="copy().edit"
+            [pTooltip]="copy().edit"
+            tooltipPosition="top"
+            (click)="goToEdit(row)"
+          >
+            <i class="pi pi-pencil" aria-hidden="true"></i>
+          </button>
+
+          <button
+            type="button"
+            class="action-icon-btn action-delete-btn"
+            [attr.aria-label]="copy().delete"
+            [pTooltip]="copy().delete"
+            tooltipPosition="top"
+            (click)="requestDelete(row)"
+          >
+            <i class="pi pi-trash" aria-hidden="true"></i>
+          </button>
+        </div>
+      </ng-template>
+    </backoffice-table>
+
+    <backoffice-pagination
+      [totalData]="employeeStore.totalFiltered()"
+      [pageSize]="employeeStore.pageSize()"
+      [currentPage]="employeeStore.currentPage()"
+      (pageSizeChange)="onPageSizeChange($event)"
+      (currentPageChange)="onPageChange($event)"
+    />
+  </div>
+
+  <div class="employee-mobile">
+    <div class="mobile-search-row">
+      <div class="mobile-search-grow">
+        <backoffice-searchbar
+          [value]="employeeStore.searchQuery()"
+          [placeholder]="copy().searchPlaceholder"
+          [searchLabel]="copy().search"
+          [clearLabel]="copy().clear"
+          (searched)="onSearch($event)"
+        />
+      </div>
+
+      <button
+        type="button"
+        class="mobile-filter-btn"
+        [class.mobile-filter-btn-active]="employeeStore.hasActiveFilters()"
+        [attr.aria-label]="copy().filters"
+        [pTooltip]="copy().filters"
+        tooltipPosition="bottom"
+        (click)="openMobileFilters()"
+      >
+        <i class="pi pi-filter" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="mobile-action-row" [class.mobile-action-row-scrolled]="mobileScrolled()">
+      <div class="mobile-add-wrap" [class.mobile-add-wrap-compact]="mobileScrolled()">
+        <backoffice-button
+          icon="pi pi-plus"
+          [label]="copy().addEmployee"
+          [fluid]="true"
+          (clicked)="goToAdd()"
+        />
+      </div>
+
+      <div class="mobile-up-wrap" [class.mobile-up-wrap-visible]="mobileScrolled()">
+        <button
+          type="button"
+          class="mobile-up-btn"
+          [attr.aria-label]="copy().scrollToTop"
+          [pTooltip]="copy().scrollToTop"
+          tooltipPosition="left"
+          [tabindex]="mobileScrolled() ? 0 : -1"
+          (click)="scrollMobileToTop()"
+        >
+          <i class="pi pi-caret-up" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    @if (mobileItems().length === 0) {
+      <div class="mobile-empty-card">
+        <i class="pi pi-inbox mobile-empty-icon" aria-hidden="true"></i>
+        <span>{{ copy().noData }}</span>
+      </div>
+    } @else {
+      <div class="mobile-scroller-wrap">
+        <p-scroller
+          #mobileScroller
+          [items]="mobileItems()"
+          [itemSize]="134"
+          scrollHeight="calc(100dvh - 14.5rem)"
+          styleClass="mobile-virtual-scroller"
+          (onScroll)="onMobileScroll($event)"
+          (onScrollIndexChange)="onMobileScrollIndexChange($event)"
+        >
+          <ng-template #item let-employee>
+            <div class="mobile-card-slot">
+              <article
+                class="mobile-employee-card"
+                tabindex="0"
+                (click)="goToDetail(employee)"
+                (keydown.enter)="goToDetail(employee)"
+              >
+                <div class="mobile-card-top">
+                  <div class="mobile-card-identity">
+                    <h2 class="mobile-card-username">{{ employee.username }}</h2>
+                    <p class="mobile-card-name">
+                      {{ employee.firstName }} {{ employee.lastName }}
+                    </p>
+                    <p class="mobile-card-email">{{ employee.email }}</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="mobile-card-menu-btn"
+                    [attr.aria-label]="copy().moreActions"
+                    (click)="openCardMenu($event, employee)"
+                  >
+                    <i class="pi pi-ellipsis-v" aria-hidden="true"></i>
+                  </button>
+                </div>
+
+                <div class="mobile-card-badges">
+                  <span class="employee-group-badge">{{ employee.group }}</span>
+                  <span
+                    class="employee-status-badge"
+                    [class.employee-status-active]="employee.status === 'active'"
+                    [class.employee-status-inactive]="employee.status !== 'active'"
+                  >
+                    {{ statusLabel(employee.status) }}
+                  </span>
+                </div>
+              </article>
+            </div>
+          </ng-template>
+        </p-scroller>
+
+        @if (mobileLoadingMore()) {
+          <div class="mobile-loading-pill" role="status" aria-live="polite">
+            <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+            <span>{{ copy().loadingMore }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <p-popover #cardActionPopover appendTo="body">
+    @if (activeCardEmployee(); as selected) {
+      <div class="card-action-menu">
+        <button type="button" class="card-menu-item" (click)="goToEdit(selected)">
+          <i class="pi pi-pencil card-menu-icon-edit" aria-hidden="true"></i>
+          <span>{{ copy().edit }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="card-menu-item card-menu-item-danger"
+          (click)="requestDelete(selected)"
+        >
+          <i class="pi pi-trash" aria-hidden="true"></i>
+          <span>{{ copy().delete }}</span>
+        </button>
+      </div>
+    }
+  </p-popover>
+
+  <p-drawer
+    [(visible)]="mobileFilterOpen"
+    position="right"
+    [modal]="true"
+    [dismissible]="true"
+    [header]="copy().filters"
+    styleClass="backoffice-filter-drawer"
+  >
+    <div class="filter-drawer-body">
+      <div class="filter-drawer-fields">
+        <div class="filter-drawer-field">
+          <label class="filter-drawer-label">{{ copy().columns.group }}</label>
+          <p-select
+            [options]="groupOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [filter]="true"
+            [showClear]="true"
+            [fluid]="true"
+            [placeholder]="copy().allGroups"
+            [ngModel]="draftGroup()"
+            appendTo="body"
+            (ngModelChange)="onDraftGroupChange($event)"
+          />
+        </div>
+
+        <div class="filter-drawer-field">
+          <label class="filter-drawer-label">{{ copy().columns.status }}</label>
+          <p-select
+            [options]="statusOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [showClear]="true"
+            [fluid]="true"
+            [placeholder]="copy().allStatuses"
+            [ngModel]="draftStatus()"
+            appendTo="body"
+            (ngModelChange)="onDraftStatusChange($event)"
+          />
+        </div>
+
+        <div class="filter-drawer-field">
+          <label class="filter-drawer-label">{{ copy().sortBy }}</label>
+          <p-select
+            [options]="sortFieldOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [showClear]="true"
+            [fluid]="true"
+            [placeholder]="copy().sort"
+            [ngModel]="draftSortField()"
+            appendTo="body"
+            (ngModelChange)="draftSortField.set($event)"
+          />
+        </div>
+
+        @if (draftSortField()) {
+          <div class="filter-drawer-field">
+            <label class="filter-drawer-label">{{ copy().sortDirection }}</label>
+            <p-select
+              [options]="sortDirectionOptions()"
+              optionLabel="label"
+              optionValue="value"
+              [fluid]="true"
+              [ngModel]="draftSortDirection()"
+              appendTo="body"
+              (ngModelChange)="draftSortDirection.set($event)"
+            />
+          </div>
+        }
+      </div>
+
+      <div class="filter-drawer-actions">
+        <backoffice-button
+          [label]="copy().apply"
+          [fluid]="true"
+          (clicked)="applyMobileFilters()"
+        />
+        <backoffice-button
+          [label]="copy().reset"
+          severity="secondary"
+          variant="outlined"
+          [fluid]="true"
+          (clicked)="resetMobileFilters()"
+        />
+        <backoffice-button
+          [label]="copy().cancel"
+          severity="secondary"
+          variant="text"
+          [fluid]="true"
+          (clicked)="cancelMobileFilters()"
+        />
+      </div>
+    </div>
+  </p-drawer>
+
+  <backoffice-confirm-dialog
+    [(visible)]="deleteDialogVisible"
+    [title]="copy().confirmDeleteTitle"
+    [message]="copy().confirmDeleteMessage"
+    confirmSeverity="danger"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+</section>

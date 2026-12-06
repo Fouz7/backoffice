@@ -1,0 +1,27 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [closable]="false"
+  [draggable]="false"
+  [resizable]="false"
+  [dismissableMask]="true"
+  [header]="title()"
+  styleClass="backoffice-confirm-modal"
+  (onHide)="cancelled.emit()"
+>
+  <p class="confirm-message">{{ message() }}</p>
+
+  <div class="confirm-actions">
+    <backoffice-button
+      [label]="resolvedCancelLabel()"
+      severity="secondary"
+      variant="outlined"
+      (clicked)="onCancel()"
+    />
+    <backoffice-button
+      [label]="resolvedConfirmLabel()"
+      [severity]="confirmSeverity()"
+      (clicked)="onConfirm()"
+    />
+  </div>
+</p-dialog>

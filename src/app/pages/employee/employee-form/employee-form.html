@@ -1,0 +1,124 @@
+<section class="employee-form-page">
+  <form class="employee-form-shell" [formRoot]="employeeForm">
+    <div class="employee-form-card">
+      <div class="employee-form-grid">
+        <backoffice-input-text
+          inputId="emp-first-name"
+          [label]="copy().form.firstName"
+          [showErrors]="submitted()"
+          [formField]="employeeForm.firstName"
+        />
+
+        <backoffice-input-text
+          inputId="emp-last-name"
+          [label]="copy().form.lastName"
+          [showErrors]="submitted()"
+          [formField]="employeeForm.lastName"
+        />
+
+        <backoffice-input-text
+          inputId="emp-username"
+          [label]="copy().form.username"
+          [showErrors]="submitted()"
+          [formField]="employeeForm.username"
+        />
+
+        <backoffice-input-text
+          inputId="emp-email"
+          type="email"
+          [label]="copy().form.email"
+          [showErrors]="submitted()"
+          [formField]="employeeForm.email"
+        />
+
+        <div class="backoffice-field">
+          <label for="emp-birth-date" class="backoffice-field-label">
+            <span>{{ copy().form.birthDate }}</span>
+            <span class="backoffice-field-required">*</span>
+          </label>
+          <p-datepicker
+            inputId="emp-birth-date"
+            [ngModel]="birthDateValue()"
+            [ngModelOptions]="{ standalone: true }"
+            [maxDate]="today"
+            [showIcon]="true"
+            [fluid]="true"
+            dateFormat="dd M yy"
+            appendTo="body"
+            [invalid]="submitted() && employeeForm.birthDate().invalid()"
+            styleClass="employee-datepicker"
+            (ngModelChange)="onBirthDateChange($event)"
+          />
+          @if (submitted() && employeeForm.birthDate().errors()[0]?.message; as errorMsg) {
+            <small class="backoffice-field-error">{{ errorMsg }}</small>
+          }
+        </div>
+
+        <backoffice-input-text
+          inputId="emp-basic-salary"
+          [label]="copy().form.basicSalary"
+          [showErrors]="submitted()"
+          [formField]="employeeForm.basicSalary"
+          (keydown)="onSalaryKeyDown($event)"
+        />
+
+        <backoffice-input-dropdown
+          inputId="emp-group"
+          [label]="copy().form.group"
+          [placeholder]="copy().form.selectGroup"
+          [options]="groupOptions()"
+          [filter]="true"
+          [showErrors]="submitted()"
+          [formField]="employeeForm.group"
+        />
+
+        @if (isEditMode()) {
+          <backoffice-input-dropdown
+            inputId="emp-status"
+            [label]="copy().form.status"
+            [placeholder]="copy().form.selectStatus"
+            [options]="statusOptions()"
+            [filter]="false"
+            [showErrors]="submitted()"
+            [formField]="employeeForm.status"
+          />
+        }
+
+        <div class="backoffice-field employee-description-field">
+          <label for="emp-description" class="backoffice-field-label">
+            <span>{{ copy().form.description }}</span>
+            <span class="backoffice-field-required">*</span>
+          </label>
+          <textarea
+            id="emp-description"
+            rows="4"
+            class="employee-textarea"
+            [class.employee-textarea-invalid]="submitted() && employeeForm.description().invalid()"
+            [value]="model().description"
+            (input)="onDescriptionInput($event)"
+          ></textarea>
+          @if (submitted() && employeeForm.description().errors()[0]?.message; as errorMsg) {
+            <small class="backoffice-field-error">{{ errorMsg }}</small>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="employee-form-actions">
+      <backoffice-button
+        [label]="copy().cancel"
+        severity="secondary"
+        variant="outlined"
+        (clicked)="cancel()"
+      />
+      <backoffice-button type="submit" [label]="copy().save" />
+    </div>
+  </form>
+
+  <backoffice-confirm-dialog
+    [(visible)]="saveDialogVisible"
+    [title]="copy().confirmSaveTitle"
+    [message]="copy().confirmSaveMessage"
+    (confirmed)="confirmSave()"
+  />
+</section>

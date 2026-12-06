@@ -1,0 +1,16 @@
+@reference '../../../../styles.css';
+
+.backoffice-dropdown-control {
+  @apply
+    w-full;
+  --p-select-border-radius: 14px;
+  --p-select-background: var(--surface-input);
+  --p-select-color: var(--text-input);
+  --p-select-placeholder-color: var(--text-placeholder);
+  --p-select-border-color: var(--surface-input-border);
+  --p-select-hover-border-color: var(--surface-input-hover-border);
+  --p-select-focus-border-color: var(--surface-input-focus-border);
+  --p-select-focus-ring-color: var(--surface-input-focus-border);
+  --p-select-invalid-border-color: var(--text-error);
+  --p-select-shadow: var(--shadow-input);
+}

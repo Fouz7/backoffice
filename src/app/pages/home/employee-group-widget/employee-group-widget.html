@@ -1,0 +1,43 @@
+<article class="group-card">
+  <header class="group-card-header">
+    <h3 class="group-card-title">{{ copy().groupChartTitle }}</h3>
+
+    <button
+      type="button"
+      class="group-expand-btn"
+      [attr.aria-label]="
+        groupsExpanded()
+          ? copy().showLessGroups
+          : copy().showAllGroups + ' (' + groupStats().length + ')'
+      "
+      [pTooltip]="
+        groupsExpanded()
+          ? copy().showLessGroups
+          : copy().showAllGroups + ' (' + groupStats().length + ')'
+      "
+      tooltipPosition="bottom"
+      (click)="toggleGroupsExpanded()"
+    >
+      <i
+        class="pi"
+        [class.pi-chevron-up]="groupsExpanded()"
+        [class.pi-chevron-down]="!groupsExpanded()"
+        aria-hidden="true"
+      ></i>
+    </button>
+  </header>
+
+  <div class="group-bar-list">
+    @for (item of visibleGroupStats(); track item.group) {
+      <button type="button" class="group-bar-row" (click)="goToGroup(item.group)">
+        <div class="group-bar-meta">
+          <span class="group-bar-name">{{ item.group }}</span>
+          <span class="group-bar-count">{{ item.count }}</span>
+        </div>
+        <div class="group-bar-track">
+          <div class="group-bar-fill" [style.width.%]="item.widthPercent"></div>
+        </div>
+      </button>
+    }
+  </div>
+</article>

@@ -1,0 +1,128 @@
+@reference '../../../../styles.css';
+
+:host {
+  @apply
+    block
+    w-full;
+}
+
+.pagination-bar {
+  @apply
+    flex
+    flex-wrap
+    items-center
+    justify-between
+    gap-3
+    pt-2;
+}
+
+.pagination-size-group {
+  @apply
+    shrink-0;
+}
+
+.pagination-size-select {
+  @apply
+    w-20;
+  --p-select-border-radius: 12px;
+  --p-select-background: var(--surface-input);
+  --p-select-color: var(--text-input);
+  --p-select-border-color: var(--surface-input-border);
+  --p-select-shadow: var(--shadow-input);
+}
+
+.pagination-controls {
+  @apply
+    flex
+    flex-wrap
+    items-center
+    gap-2.5;
+}
+
+.pagination-nav-group {
+  @apply
+    flex
+    items-center
+    gap-1.5;
+}
+
+.pagination-nav-btn {
+  @apply
+    flex
+    h-9
+    w-9
+    cursor-pointer
+    items-center
+    justify-center
+    rounded-xl
+    border
+    text-sm
+    transition-all
+    disabled:cursor-not-allowed
+    disabled:opacity-45;
+  background-color: var(--surface-input);
+  border-color: var(--surface-input-border);
+  color: var(--text-brand);
+  box-shadow: var(--shadow-input);
+}
+
+.pagination-nav-btn:not(:disabled):hover {
+  @apply
+    bg-brand-navy
+    text-white;
+  border-color: var(--color-brand-navy);
+}
+
+.pagination-page-group,
+.pagination-total {
+  @apply
+    flex
+    h-9
+    items-center
+    gap-2
+    rounded-xl
+    border
+    px-3;
+  background-color: var(--surface-input);
+  border-color: var(--surface-input-border);
+  box-shadow: var(--shadow-input);
+}
+
+.pagination-label {
+  @apply
+    text-xs
+    font-medium
+    whitespace-nowrap;
+  color: var(--text-muted);
+}
+
+.pagination-page-input {
+  @apply
+    h-6
+    w-11
+    rounded-lg
+    border
+    text-center
+    text-xs
+    font-bold
+    outline-none;
+  background: var(--surface-panel);
+  border-color: var(--surface-input-border);
+  color: var(--text-input);
+}
+
+.pagination-page-input:focus {
+  border-color: var(--surface-input-focus-border);
+}
+
+.pagination-total-dot {
+  @apply
+    h-2
+    w-2
+    rounded-full
+    bg-brand-gold;
+}
+
+.pagination-total-value {
+  color: var(--text-primary);
+}

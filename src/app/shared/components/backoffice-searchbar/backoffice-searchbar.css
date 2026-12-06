@@ -1,0 +1,138 @@
+@reference '../../../../styles.css';
+
+:host {
+  @apply
+    block
+    w-full;
+}
+
+.searchbar-shell {
+  @apply
+    flex
+    h-11
+    w-full
+    items-center
+    overflow-hidden
+    rounded-[14px]
+    border;
+  background-color: var(--surface-input);
+  border-color: var(--surface-input-border);
+  box-shadow: var(--shadow-input);
+}
+
+.searchbar-shell:hover {
+  border-color: var(--surface-input-hover-border);
+}
+
+.searchbar-shell:focus-within {
+  border-color: var(--surface-input-focus-border);
+}
+
+.searchbar-input-wrap {
+  @apply
+    relative
+    flex
+    h-full
+    min-w-0
+    flex-1
+    items-center
+    overflow-hidden;
+}
+
+.searchbar-input {
+  @apply
+    relative
+    z-10
+    h-full
+    w-full
+    min-w-0
+    border-0
+    bg-transparent
+    px-3.5
+    text-sm
+    outline-none;
+  color: var(--text-input);
+}
+
+.searchbar-marquee {
+  @apply
+    pointer-events-none
+    absolute
+    inset-y-0
+    inset-x-3.5
+    flex
+    items-center
+    overflow-hidden;
+}
+
+.searchbar-marquee-track {
+  @apply
+    inline-flex
+    items-center
+    whitespace-nowrap;
+  gap: 2.5rem;
+}
+
+.searchbar-marquee-animated {
+  animation: searchbar-marquee-scroll 14s linear infinite;
+}
+
+.searchbar-shell:focus-within .searchbar-marquee-track {
+  animation-play-state: paused;
+}
+
+.searchbar-marquee-text {
+  font-size: 0.875rem;
+  color: var(--text-placeholder);
+}
+
+@keyframes searchbar-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 1.25rem));
+  }
+}
+
+.searchbar-clear-btn {
+  @apply
+    flex
+    h-8
+    w-8
+    shrink-0
+    cursor-pointer
+    items-center
+    justify-center
+    border-0
+    bg-transparent
+    text-xs;
+  color: var(--text-muted);
+}
+
+.searchbar-clear-btn:hover {
+  color: var(--text-brand);
+}
+
+.searchbar-submit-btn {
+  @apply
+    flex
+    h-full
+    w-11
+    shrink-0
+    cursor-pointer
+    items-center
+    justify-center
+    border-0
+    bg-brand-navy
+    text-sm
+    text-white;
+}
+
+.searchbar-submit-btn:hover {
+  background-color: var(--button-brand-hover-bg);
+  color: var(--button-brand-hover-color);
+}

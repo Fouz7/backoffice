@@ -1,0 +1,76 @@
+@reference '../../../../styles.css';
+
+:host {
+  @apply
+    inline-block;
+}
+
+:host([data-fluid='true']) {
+  @apply
+    block
+    w-full;
+}
+
+.backoffice-button {
+  @apply
+    min-h-11
+    font-semibold
+    tracking-wide
+    whitespace-nowrap
+    transition-all
+    duration-200;
+  --p-button-border-radius: 14px;
+}
+
+.backoffice-button:not(.p-button-icon-only) {
+  min-width: 7rem;
+}
+
+.backoffice-button-brand {
+  --p-button-primary-background: var(--color-brand-navy);
+  --p-button-primary-hover-background: var(--button-brand-hover-bg);
+  --p-button-primary-active-background: var(--button-brand-active-bg);
+  --p-button-primary-border-color: var(--button-brand-border);
+  --p-button-primary-hover-border-color: var(--button-brand-hover-bg);
+  --p-button-primary-active-border-color: var(--button-brand-active-bg);
+  --p-button-primary-color: var(--color-white);
+  --p-button-primary-hover-color: var(--button-brand-hover-color);
+  --p-button-primary-active-color: var(--button-brand-hover-color);
+  --p-button-primary-focus-ring-color: var(--color-brand-gold);
+  box-shadow: var(--shadow-button);
+}
+
+.backoffice-button.p-button-outlined.p-button-secondary {
+  --p-button-outlined-secondary-border-color: var(--text-on-sky);
+  --p-button-outlined-secondary-color: var(--text-on-sky);
+  --p-button-outlined-secondary-hover-background: var(--color-brand-navy);
+  --p-button-outlined-secondary-active-background: var(--color-brand-navy);
+}
+
+.backoffice-button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .backoffice-button-brand:not(:disabled):hover,
+  .backoffice-button.p-button-outlined.p-button-secondary:not(:disabled):hover {
+    box-shadow: var(--shadow-button-hover);
+  }
+
+  .backoffice-button.p-button-outlined.p-button-secondary:not(:disabled):hover {
+    border-color: var(--color-brand-navy);
+    color: var(--color-white);
+  }
+}
+
+@media (hover: none) {
+  .backoffice-button-brand {
+    --p-button-primary-hover-background: var(--color-brand-navy);
+    --p-button-primary-hover-border-color: var(--button-brand-border);
+    --p-button-primary-hover-color: var(--color-white);
+  }
+
+  .backoffice-button.p-button-outlined.p-button-secondary {
+    --p-button-outlined-secondary-hover-background: transparent;
+  }
+}

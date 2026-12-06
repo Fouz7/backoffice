@@ -1,0 +1,47 @@
+<div class="searchbar-shell">
+  <div class="searchbar-input-wrap">
+    <input
+      type="text"
+      class="searchbar-input"
+      [value]="value()"
+      [attr.aria-label]="placeholder() || searchLabel()"
+      (input)="onInput($event)"
+      (keydown.enter)="onSubmit()"
+    />
+
+    @if (!value() && placeholder()) {
+      <div #marqueeHost class="searchbar-marquee" aria-hidden="true">
+        <div class="searchbar-marquee-track" [class.searchbar-marquee-animated]="shouldMarquee()">
+          <span #measureText class="searchbar-marquee-text">{{ placeholder() }}</span>
+          @if (shouldMarquee()) {
+            <span class="searchbar-marquee-text">{{ placeholder() }}</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (value()) {
+    <button
+      type="button"
+      class="searchbar-clear-btn"
+      [attr.aria-label]="clearLabel()"
+      [pTooltip]="clearLabel()"
+      tooltipPosition="bottom"
+      (click)="onClear()"
+    >
+      <i class="pi pi-times" aria-hidden="true"></i>
+    </button>
+  }
+
+  <button
+    type="button"
+    class="searchbar-submit-btn"
+    [attr.aria-label]="searchLabel()"
+    [pTooltip]="searchLabel()"
+    tooltipPosition="bottom"
+    (click)="onSubmit()"
+  >
+    <i class="pi pi-search" aria-hidden="true"></i>
+  </button>
+</div>

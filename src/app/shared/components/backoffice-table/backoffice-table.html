@@ -1,0 +1,116 @@
+<div #tableCard class="table-card">
+  <p-table
+    [value]="mutableData()"
+    [scrollable]="true"
+    [scrollHeight]="scrollHeight()"
+    styleClass="backoffice-prime-table"
+  >
+    <ng-template #header>
+      <tr>
+        @for (col of columns(); track col.field) {
+          <th
+            class="table-th"
+            [class.table-align-center]="col.align === 'center'"
+            [class.table-align-right]="col.align === 'right'"
+            [style.width]="col.width ?? null"
+          >
+            <div
+              class="table-header-inner"
+              [class.table-header-center]="col.align === 'center'"
+              [class.table-header-right]="col.align === 'right'"
+            >
+              <span>{{ col.header }}</span>
+
+              @if (col.sortable || col.filterable) {
+                <span class="table-header-tools">
+                  @if (col.sortable) {
+                    <button
+                      type="button"
+                      class="table-header-btn"
+                      [class.table-header-btn-active]="sortField() === col.field && !!sortDirection()"
+                      [attr.aria-label]="sortTooltip() + ' ' + col.header"
+                      [pTooltip]="sortTooltip()"
+                      tooltipPosition="top"
+                      (click)="onSortClick(col.field)"
+                    >
+                      <i [class]="getSortIcon(col.field)" aria-hidden="true"></i>
+                    </button>
+                  }
+
+                  @if (col.filterable && filterTemplateMap().get(col.field); as filterTpl) {
+                    <button
+                      type="button"
+                      class="table-header-btn"
+                      [class.table-header-btn-active]="!!col.filterActive"
+                      [attr.aria-label]="filterTooltip() + ' ' + col.header"
+                      [pTooltip]="filterTooltip()"
+                      tooltipPosition="top"
+                      (click)="filterPopover.toggle($event)"
+                    >
+                      <i class="pi pi-filter" aria-hidden="true"></i>
+                    </button>
+
+                    <p-popover #filterPopover appendTo="body">
+                      <ng-container
+                        [ngTemplateOutlet]="filterTpl"
+                        [ngTemplateOutletContext]="{ close: filterPopover.hide.bind(filterPopover) }"
+                      />
+                    </p-popover>
+                  }
+                </span>
+              }
+            </div>
+          </th>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-row>
+      <tr class="table-tr">
+        @for (col of columns(); track col.field) {
+          <td
+            class="table-td"
+            [class.table-align-center]="col.align === 'center'"
+            [class.table-align-right]="col.align === 'right'"
+          >
+            @if (cellTemplateMap().get(col.field); as cellTpl) {
+              <ng-container
+                [ngTemplateOutlet]="cellTpl"
+                [ngTemplateOutletContext]="{ $implicit: row, row: row }"
+              />
+            } @else {
+              {{ row[col.field] }}
+            }
+          </td>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td [attr.colspan]="columns().length" class="table-empty-cell">
+          <i class="pi pi-inbox table-empty-icon" aria-hidden="true"></i>
+          <span>{{ emptyMessage() }}</span>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  @if (thumbVisible()) {
+    <div class="table-scroll-clip-header" [style.height.px]="headerHeight()" aria-hidden="true">
+      <div
+        class="table-scroll-thumb table-scroll-thumb-header"
+        [style.top.px]="thumbTop()"
+        [style.height.px]="thumbHeight()"
+      ></div>
+    </div>
+
+    <div class="table-scroll-clip-body" [style.top.px]="headerHeight()" aria-hidden="true">
+      <div
+        class="table-scroll-thumb table-scroll-thumb-body"
+        [style.top.px]="thumbTop() - headerHeight()"
+        [style.height.px]="thumbHeight()"
+      ></div>
+    </div>
+  }
+</div>

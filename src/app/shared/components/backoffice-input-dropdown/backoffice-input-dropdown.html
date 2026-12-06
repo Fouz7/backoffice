@@ -1,0 +1,62 @@
+<div class="backoffice-field">
+  @if (isFloatLabel()) {
+    <p-floatlabel [variant]="floatLabelVariant()" class="backoffice-floatlabel">
+      <p-select
+        [inputId]="inputId()"
+        [options]="mutableOptions()"
+        optionLabel="label"
+        optionValue="value"
+        [filter]="filter()"
+        [showClear]="showClear()"
+        [fluid]="fluid()"
+        [invalid]="showError()"
+        [disabled]="disabled()"
+        [ngModel]="value() || null"
+        appendTo="body"
+        styleClass="backoffice-dropdown-control"
+        (ngModelChange)="onValueChange($event)"
+        (onBlur)="onBlur()"
+      />
+
+      @if (label()) {
+        <label [for]="inputId()">
+          {{ label() }}
+          @if (required()) {
+            <span class="backoffice-field-required">*</span>
+          }
+        </label>
+      }
+    </p-floatlabel>
+  } @else {
+    @if (label()) {
+      <label [for]="inputId()" class="backoffice-field-label">
+        <span>{{ label() }}</span>
+        @if (required()) {
+          <span class="backoffice-field-required">*</span>
+        }
+      </label>
+    }
+
+    <p-select
+      [inputId]="inputId()"
+      [options]="mutableOptions()"
+      optionLabel="label"
+      optionValue="value"
+      [placeholder]="placeholder()"
+      [filter]="filter()"
+      [showClear]="showClear()"
+      [fluid]="fluid()"
+      [invalid]="showError()"
+      [disabled]="disabled()"
+      [ngModel]="value() || null"
+      appendTo="body"
+      styleClass="backoffice-dropdown-control"
+      (ngModelChange)="onValueChange($event)"
+      (onBlur)="onBlur()"
+    />
+  }
+
+  @if (errorMessage()) {
+    <small class="backoffice-field-error">{{ errorMessage() }}</small>
+  }
+</div>

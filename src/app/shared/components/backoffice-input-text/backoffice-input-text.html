@@ -1,0 +1,97 @@
+<div class="backoffice-field">
+  @if (isFloatLabel()) {
+    <p-floatlabel [variant]="floatLabelVariant()" class="backoffice-floatlabel">
+      @if (leadingIcon()) {
+        <p-iconfield>
+          <p-inputicon [class]="leadingIcon()" />
+          <input
+            pInputText
+            [id]="inputId()"
+            [type]="type()"
+            [autocomplete]="autocomplete()"
+            [fluid]="fluid()"
+            [invalid]="showError()"
+            [disabled]="disabled()"
+            [value]="value()"
+            [class.p-filled]="isFilled()"
+            class="backoffice-input-control"
+            (input)="onInput($event)"
+            (blur)="onBlur()"
+          />
+        </p-iconfield>
+      } @else {
+        <input
+          pInputText
+          [id]="inputId()"
+          [type]="type()"
+          [autocomplete]="autocomplete()"
+          [fluid]="fluid()"
+          [invalid]="showError()"
+          [disabled]="disabled()"
+          [value]="value()"
+          [class.p-filled]="isFilled()"
+          class="backoffice-input-control"
+          (input)="onInput($event)"
+          (blur)="onBlur()"
+        />
+      }
+
+      @if (label()) {
+        <label [for]="inputId()">
+          {{ label() }}
+          @if (required()) {
+            <span class="backoffice-field-required">*</span>
+          }
+        </label>
+      }
+    </p-floatlabel>
+  } @else {
+    @if (label()) {
+      <label [for]="inputId()" class="backoffice-field-label">
+        <span>{{ label() }}</span>
+        @if (required()) {
+          <span class="backoffice-field-required">*</span>
+        }
+      </label>
+    }
+
+    @if (leadingIcon()) {
+      <p-iconfield>
+        <p-inputicon [class]="leadingIcon()" />
+        <input
+          pInputText
+          [id]="inputId()"
+          [type]="type()"
+          [attr.placeholder]="placeholder() || null"
+          [autocomplete]="autocomplete()"
+          [fluid]="fluid()"
+          [invalid]="showError()"
+          [disabled]="disabled()"
+          [value]="value()"
+          class="backoffice-input-control"
+          (input)="onInput($event)"
+          (blur)="onBlur()"
+        />
+      </p-iconfield>
+    } @else {
+      <input
+        pInputText
+        [id]="inputId()"
+        [type]="type()"
+        [attr.placeholder]="placeholder() || null"
+        [autocomplete]="autocomplete()"
+        [fluid]="fluid()"
+        [invalid]="showError()"
+        [disabled]="disabled()"
+        [value]="value()"
+        class="backoffice-input-control"
+        (input)="onInput($event)"
+        (blur)="onBlur()"
+      />
+    }
+  }
+
+  @if (errorMessage()) {
+    <small class="backoffice-field-error">{{ errorMessage() }}</small>
+  }
+</div>

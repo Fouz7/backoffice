@@ -1,0 +1,166 @@
+.notif-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.notif-detail-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  padding: 0.875rem 1rem;
+  box-shadow: var(--shadow-surface);
+}
+
+.notif-banner-add {
+  background-color: color-mix(in srgb, var(--status-active-bg) 16%, var(--color-surface-light-panel));
+}
+
+.notif-banner-edit {
+  background-color: color-mix(in srgb, var(--color-brand-gold) 20%, var(--color-surface-light-panel));
+}
+
+.notif-banner-delete {
+  background-color: color-mix(in srgb, var(--action-delete-bg) 16%, var(--color-surface-light-panel));
+}
+
+:host-context(.app-dark) .notif-banner-add {
+  background-color: color-mix(in srgb, var(--status-active-bg) 22%, var(--color-surface-dark-panel));
+}
+
+:host-context(.app-dark) .notif-banner-edit {
+  background-color: color-mix(in srgb, var(--color-brand-gold) 22%, var(--color-surface-dark-panel));
+}
+
+:host-context(.app-dark) .notif-banner-delete {
+  background-color: color-mix(in srgb, var(--action-delete-bg) 22%, var(--color-surface-dark-panel));
+}
+
+.notif-type-icon {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-white);
+  box-shadow: var(--shadow-button);
+}
+
+.notif-icon-add {
+  background-color: var(--status-active-bg);
+}
+
+.notif-icon-edit {
+  background-color: var(--color-brand-gold);
+  color: var(--color-brand-navy);
+}
+
+.notif-icon-delete {
+  background-color: var(--action-delete-bg);
+}
+
+.notif-action-tag {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.notif-story {
+  margin: 0.125rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-brand);
+}
+
+.notif-detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  border-radius: 1rem;
+  padding: 0.875rem 1rem;
+  background-color: var(--surface-input);
+  box-shadow: var(--shadow-input);
+}
+
+.notif-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.notif-detail-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.notif-detail-value {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.notif-detail-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+}
+
+.notif-changes-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  padding: 0.875rem 1rem;
+  background-color: var(--surface-input);
+  box-shadow: var(--shadow-input);
+}
+
+.notif-changes-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-brand);
+}
+
+.notif-changes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 11rem;
+  overflow-y: auto;
+}
+
+.notif-change-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.notif-change-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+}
+
+.notif-change-before {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.notif-change-arrow {
+  font-size: 0.6875rem;
+  color: var(--text-brand);
+}
+
+.notif-change-after {
+  font-weight: 700;
+  color: var(--text-primary);
+}

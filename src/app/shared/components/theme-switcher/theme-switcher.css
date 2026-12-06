@@ -1,0 +1,45 @@
+@reference '../../../../styles.css';
+
+.theme-switcher {
+  @apply
+    w-[110px]
+    grid-cols-3;
+}
+
+.theme-switcher-thumb {
+  width: calc((100% - 6px) / 3);
+}
+
+.theme-switcher-option {
+  @apply
+    cursor-pointer
+    rounded-full
+    border-0
+    bg-transparent
+    p-0;
+}
+
+.theme-switcher-option:hover:not(.switcher-option-active) {
+  color: var(--text-brand);
+}
+
+.theme-switcher-option:focus-visible {
+  outline: 2px solid var(--surface-input-focus-border);
+  outline-offset: 2px;
+}
+
+.theme-switcher-icon {
+  @apply
+    text-sm;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.switcher-option-active .theme-switcher-icon {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switcher-icon {
+    transition: none;
+  }
+}
